@@ -13,7 +13,7 @@ Para activarlo:
 3. Opcionalmente, define `OPENAI_MODEL` (por defecto `gpt-4.1-mini`), activa las variables para Production/Preview y vuelve a desplegar.
 4. Configura límites de gasto y alertas en OpenAI antes de compartir el sitio públicamente.
 
-La función limita los mensajes a 12 por conversación, 1.000 caracteres cada uno y 8.000 caracteres totales; también valida el origen y desactiva el almacenamiento de respuestas (`store: false`). Los mensajes se envían a OpenAI para generar respuestas. No se guardan en una base de datos de REVENUE IA.
+`vercel.json` configura 30 segundos como duración máxima de la función. La función limita los mensajes a 12 por conversación, 1.000 caracteres cada uno y 8.000 caracteres totales; también valida el origen y desactiva el almacenamiento de respuestas (`store: false`). Los mensajes se envían a OpenAI para generar respuestas. No se guardan en una base de datos de REVENUE IA.
 
 ## Desarrollo local
 
