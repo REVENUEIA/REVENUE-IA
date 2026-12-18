@@ -71,6 +71,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .menu-toggle { display: none; }
 
 .hero { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: 66px; padding-block: 102px 110px; }
+.hero-copy > * { animation: hero-arrive .55s both; }
+.hero-copy > :nth-child(1) { animation-delay: .04s; }
+.hero-copy > :nth-child(2) { animation-delay: .12s; }
+.hero-copy > :nth-child(3) { animation-delay: .2s; }
+.hero-copy > :nth-child(4) { animation-delay: .28s; }
+.hero-copy > :nth-child(5) { animation-delay: .36s; }
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .eyebrow-dot, .live-dot { color: var(--accent); }
 .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 15px rgba(196, 240, 107, .55); }
@@ -84,6 +91,8 @@ h1 span, h2 span { color: var(--accent); }
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--accent); color: #151812; }
 .button-primary:hover { background: #d3f896; }
+.button > span { transition: transform .2s ease; }
+.button:hover > span { transform: translate(2px, -2px); }
 .text-link { color: #d7d9d2; font-size: 13px; transition: color .2s ease; }
 .hero-proof { display: flex; align-items: center; gap: 13px; margin-top: 46px; }
 .proof-line { width: 28px; height: 1px; background: var(--accent); }
@@ -144,6 +153,7 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.13; fon
 .faq-list details { border-bottom: 1px solid var(--line); }
 .faq-list summary { position: relative; padding: 21px 34px 21px 0; color: #e4e6df; font: 600 14px/1.5 var(--font-display); cursor: pointer; list-style: none; }
 .faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary:focus-visible { outline-offset: -3px; border-radius: 3px; }
 .faq-list summary::after, .faq-list summary::before { position: absolute; top: 50%; right: 3px; width: 13px; height: 1px; background: var(--accent); content: ""; transition: transform .2s ease; }
 .faq-list summary::after { transform: rotate(90deg); }
 .faq-list details[open] summary::after { transform: rotate(0); }
@@ -194,15 +204,25 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.13; fon
 .thor-message-assistant { align-self: flex-start; border: 1px solid var(--line); border-top-left-radius: 3px; background: #20231e; }
 .thor-message-user { align-self: flex-end; border-top-right-radius: 3px; background: var(--accent); color: #151812; }
 .thor-message-error { align-self: flex-start; border: 1px solid rgba(251, 125, 125, .32); background: rgba(130, 42, 42, .16); color: #ffb1a9; }
+.thor-thinking { display: flex; width: fit-content; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px 10px 10px 3px; background: #20231e; color: #c4c9bb; font-size: 11px; }
+.thor-thinking[hidden] { display: none; }
+.thor-thinking-dots { display: inline-flex; gap: 3px; }
+.thor-thinking-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); animation: thor-dot 1s ease-in-out infinite; }
+.thor-thinking-dots i:nth-child(2) { animation-delay: .14s; }
+.thor-thinking-dots i:nth-child(3) { animation-delay: .28s; }
+@keyframes thor-dot { 0%, 60%, 100% { opacity: .4; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 .thor-suggestions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 2px; }
 .thor-suggestions button { padding: 8px 10px; border: 1px solid rgba(196, 240, 107, .3); border-radius: 20px; background: transparent; color: #dce5ca; font-size: 10px; text-align: left; cursor: pointer; }
 .thor-suggestions button:hover { border-color: var(--accent); background: rgba(196, 240, 107, .08); }
 .thor-form { display: flex; flex: 0 0 auto; align-items: end; gap: 9px; margin: 0 13px; padding: 8px 8px 8px 12px; border: 1px solid rgba(235, 239, 223, .18); border-radius: 8px; background: #1b1e19; }
 .thor-form:focus-within { border-color: var(--accent); }
-.thor-form textarea { width: 100%; max-height: 100px; min-height: 27px; padding: 5px 0; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 12px; line-height: 1.5; }
+.thor-form textarea { width: 100%; max-height: 84px; min-height: 27px; padding: 5px 0; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 12px; line-height: 1.5; overflow-y: hidden; }
 .thor-form textarea::placeholder { color: #868c80; }
 .thor-form button { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 6px; background: var(--accent); color: #151812; font-size: 20px; font-weight: 700; cursor: pointer; }
 .thor-form button:disabled { cursor: wait; opacity: .5; }
+.thor-form[aria-busy="true"] button span { display: none; }
+.thor-form[aria-busy="true"] button::after { width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; content: ""; animation: thor-spin .7s linear infinite; }
+@keyframes thor-spin { to { transform: rotate(360deg); } }
 .thor-disclaimer { flex: 0 0 auto; margin: 9px 15px 12px; color: #888e82; font-size: 9px; line-height: 1.5; }
 .thor-status { display: none; flex: 0 0 auto; margin: 7px 16px 0; color: var(--accent); font-size: 10px; }
 .thor-status:not(:empty) { display: block; }
@@ -256,5 +276,5 @@ h2 { margin-bottom: 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.13; fon
   .thor-panel { width: min(390px, calc(100vw - 24px)); height: min(570px, calc(100dvh - 90px)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }

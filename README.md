@@ -38,6 +38,8 @@ Los mensajes enviados a Thor se procesan con OpenAI según las políticas del pr
 - `thor.js`: interfaz accesible del chat y conversación con `/api/chat`.
 - `api/chat.js`: función serverless que conecta con OpenAI y contiene las instrucciones de Thor.
 
+La interfaz de Thor ofrece sugerencias, entrada autoajustable y estado de respuesta. El FAQ usa el acordeón nativo de HTML (solo una pregunta abierta por vez) para conservar navegación y semántica accesibles. Las animaciones del hero y del indicador de escritura respetan `prefers-reduced-motion`.
+
 El formulario incluye en el borrador de correo los parámetros de campaña disponibles en la URL (UTM y `fbclid`) para facilitar la atribución manual. Esto no instala píxeles ni rastrea a los visitantes.
 
 ## Publicación

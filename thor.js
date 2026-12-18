@@ -3,6 +3,7 @@ const thorLauncher = document.querySelector("#thor-launcher");
 const thorClose = document.querySelector("#thor-close");
 const thorMessages = document.querySelector("#thor-messages");
 const thorSuggestions = document.querySelector("#thor-suggestions");
+const thorThinking = document.querySelector("#thor-thinking");
 const thorForm = document.querySelector("#thor-form");
 const thorInput = document.querySelector("#thor-input");
 const thorSend = document.querySelector("#thor-send");
@@ -30,7 +31,15 @@ function setThorBusy(busy) {
   thorSend.disabled = busy;
   thorInput.disabled = busy;
   thorForm.setAttribute("aria-busy", String(busy));
+  thorThinking.hidden = !busy;
   thorStatus.textContent = busy ? "Thor está preparando una respuesta." : "";
+  if (busy) thorMessages.scrollTop = thorMessages.scrollHeight;
+}
+
+function growThorInput() {
+  thorInput.style.height = "auto";
+  thorInput.style.height = `${Math.min(thorInput.scrollHeight, 84)}px`;
+  thorInput.style.overflowY = thorInput.scrollHeight > 84 ? "auto" : "hidden";
 }
 
 async function askThor(text) {
@@ -60,12 +69,14 @@ async function askThor(text) {
     if (thorHistory.length > 12) thorHistory.splice(0, thorHistory.length - 12);
     addThorMessage(result.reply, "assistant");
   } catch (error) {
+    thorHistory.pop();
     const message = error instanceof TypeError
       ? "No pude conectar con Thor. Comprueba que el sitio esté publicado en Vercel y vuelve a intentarlo."
       : error.message;
     addThorMessage(message, "error");
   } finally {
     setThorBusy(false);
+    growThorInput();
     thorInput.focus();
   }
 }
@@ -84,6 +95,13 @@ thorSuggestions.addEventListener("click", (event) => {
 thorForm.addEventListener("submit", (event) => {
   event.preventDefault();
   askThor(thorInput.value);
+});
+
+thorInput.addEventListener("input", growThorInput);
+thorInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  thorForm.requestSubmit();
 });
 
 document.addEventListener("keydown", (event) => {
