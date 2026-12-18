@@ -283,5 +283,40 @@
       </div>
       <div class="section-wrap footer-bottom"><span>© <span id="current-year"></span> REVENUE IA</span><a href="mailto:solucionesrevenue@gmail.com">solucionesrevenue@gmail.com</a><span>Hecho para crecer con intención.</span></div>
     </footer>
+
+    <aside class="thor-widget" aria-label="Asistente virtual Thor">
+      <section class="thor-panel" id="thor-panel" role="dialog" aria-modal="false" aria-labelledby="thor-title" hidden>
+        <header class="thor-header">
+          <div class="thor-avatar" aria-hidden="true">T</div>
+          <div class="thor-heading">
+            <strong id="thor-title">Thor</strong>
+            <span>Asistente de ventas y marketing</span>
+          </div>
+          <button class="thor-close" id="thor-close" type="button" aria-label="Cerrar chat">×</button>
+        </header>
+        <div class="thor-messages" id="thor-messages" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="thor-message thor-message-assistant">
+            ¡Hola! Soy Thor. Puedo ayudarte a pensar cómo mejorar tu web, tus anuncios o tu estrategia de ventas. ¿Qué estás intentando lograr?
+          </div>
+          <div class="thor-suggestions" id="thor-suggestions" aria-label="Preguntas sugeridas">
+            <button type="button">¿Qué necesita mi negocio para vender más?</button>
+            <button type="button">¿Qué debería mejorar en mi web?</button>
+            <button type="button">¿Cómo evalúo mis anuncios de Meta?</button>
+          </div>
+        </div>
+        <form class="thor-form" id="thor-form">
+          <label class="visually-hidden" for="thor-input">Escribe tu consulta para Thor</label>
+          <textarea id="thor-input" name="message" rows="1" maxlength="1000" required placeholder="Escribe tu consulta…"></textarea>
+          <button id="thor-send" type="submit" aria-label="Enviar mensaje a Thor">↑</button>
+        </form>
+        <p class="thor-disclaimer">Thor usa IA de OpenAI; puede equivocarse. No compartas datos personales ni información confidencial.</p>
+        <p class="thor-status" id="thor-status" role="status" aria-live="polite"></p>
+      </section>
+      <button class="thor-launcher" id="thor-launcher" type="button" aria-expanded="false" aria-controls="thor-panel">
+        <span class="thor-launcher-icon" aria-hidden="true">✳</span>
+        <span>Habla con Thor</span>
+      </button>
+    </aside>
+    <script src="thor.js" defer></script>
   </body>
 </html>
