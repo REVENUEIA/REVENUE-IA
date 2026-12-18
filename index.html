@@ -27,7 +27,7 @@
     <a class="brand" href="#inicio" aria-label="REVENUE IA, inicio"><span class="brand-mark">R<span>.</span></span><span class="brand-name">REVENUE<span>IA</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
-      <a href="#soluciones">Soluciones</a><a href="#demo">Demo interactiva</a><a href="#metodo">Metodología</a><a href="#nosotros">Nosotros</a><a class="nav-cta" href="#diagnostico">Solicitar diagnóstico</a>
+      <a href="#soluciones">Soluciones</a><a href="#demo">Demo interactiva</a><a href="#calculadora">Calculadora</a><a href="#metodo">Metodología</a><a href="#nosotros">Nosotros</a><a class="nav-cta" href="#diagnostico">Solicitar diagnóstico</a>
     </nav>
   </header>
 
@@ -35,10 +35,10 @@
     <section class="hero section-wrap" id="inicio">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="eyebrow-line"></span> ESTRATEGIA · INTELIGENCIA ARTIFICIAL · DESARROLLO</p>
-        <h1>La tecnología correcta puede <span class="gradient-text">cambiar cómo crece</span> tu negocio.</h1>
-        <p class="hero-intro">Diseñamos agentes de IA, experiencias web y sistemas comerciales que trabajan en conjunto para que tu empresa responda mejor, opere con eficiencia y convierta más oportunidades.</p>
+        <h1>Convertí más oportunidades en <span class="gradient-text">crecimiento real.</span></h1>
+        <p class="hero-intro">Diseñamos agentes de IA, sitios web y sistemas comerciales conectados para atraer mejores oportunidades, responder a tiempo y hacer crecer tu negocio con procesos más inteligentes.</p>
         <div class="hero-actions"><a class="button button-primary" href="#diagnostico">Hablemos de tu negocio <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#soluciones">Conocé qué hacemos</a></div>
-        <div class="hero-proof"><span class="proof-dot"></span><span>Soluciones diseñadas alrededor de tus objetivos, no de herramientas de moda.</span></div>
+        <div class="hero-proof"><span class="proof-dot"></span><span>Estrategia, tecnología y ejecución enfocadas en resultados de negocio.</span></div>
       </div>
       <div class="hero-visual reveal">
         <img class="hero-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Espacio de trabajo moderno y profesional" fetchpriority="high">
@@ -74,6 +74,32 @@
           <div class="demo-prompts"><button type="button" data-demo="Necesito automatizar las consultas que recibo por WhatsApp.">Automatizar WhatsApp</button><button type="button" data-demo="Quiero una página web profesional para mi empresa.">Crear una página web</button><button type="button" data-demo="Quiero organizar mis prospectos y hacer seguimiento.">Ordenar mis prospectos</button></div>
           <form class="demo-form" id="demo-form"><label class="visually-hidden" for="demo-input">Escribí un mensaje para probar la demo</label><input id="demo-input" maxlength="240" placeholder="Escribí un mensaje..." autocomplete="off" required><button type="submit" aria-label="Enviar mensaje">Enviar <span>↑</span></button></form>
           <p class="demo-foot">Entorno de prueba · No se envían mensajes a clientes reales.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="calculator-section" id="calculadora">
+      <div class="section-wrap calculator-layout">
+        <div class="calculator-copy reveal">
+          <p class="eyebrow">CALCULADORA DE OPORTUNIDADES</p>
+          <h2>¿Cuánto te cuesta <span class="gradient-text">seguir haciéndolo a mano?</span></h2>
+          <p>Estimá el tiempo que tu equipo dedica a responder consultas repetitivas. Ajustá los valores y obtené una referencia del costo operativo mensual.</p>
+          <div class="calculator-disclaimer">Simulación orientativa. No representa un ahorro garantizado ni una propuesta comercial.</div>
+        </div>
+        <div class="calculator-card reveal">
+          <div class="calculator-fields">
+            <label>Consultas por día<input id="calc-volume" type="number" min="0" max="100000" step="1" value="35"></label>
+            <label>Minutos por consulta<input id="calc-minutes" type="number" min="0" max="1440" step="1" value="6"></label>
+            <label>Costo laboral por hora (ARS)<input id="calc-hourly" type="number" min="0" max="100000000" step="100" value="5000"></label>
+            <label>Días operativos por mes<input id="calc-days" type="number" min="1" max="31" step="1" value="22"></label>
+          </div>
+          <div class="calculator-results" aria-live="polite">
+            <div><span>Horas al mes dedicadas a estas consultas</span><strong id="calc-hours">77 h</strong></div>
+            <div><span>Valor estimado de ese tiempo</span><strong id="calc-cost">$385.000</strong></div>
+            <p id="calc-summary">Una parte de este tiempo podría recuperarse automatizando tareas repetitivas.</p>
+          </div>
+          <a class="button button-primary" href="#diagnostico">Analizar mi operación <span>↗</span></a>
         </div>
       </div>
     </section>
