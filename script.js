@@ -109,3 +109,35 @@ form?.addEventListener("submit", (event) => {
   formStatus.textContent = "Se abrirá tu correo para revisar y enviar la consulta. El envío se completa desde tu aplicación de email.";
   window.location.href = `mailto:${contactEmail}?${params.toString()}`;
 });
+
+
+// Interactive operational cost estimator. Estimates labor time only; it does not promise savings.
+const calculator = document.querySelector(".calculator-card");
+if (calculator) {
+  const fields = {
+    volume: calculator.querySelector("#calc-volume"),
+    minutes: calculator.querySelector("#calc-minutes"),
+    hourly: calculator.querySelector("#calc-hourly"),
+    days: calculator.querySelector("#calc-days")
+  };
+  const hoursOutput = calculator.querySelector("#calc-hours");
+  const costOutput = calculator.querySelector("#calc-cost");
+  const summaryOutput = calculator.querySelector("#calc-summary");
+  const currency = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  const number = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 1 });
+  const updateCalculator = () => {
+    const volume = Math.max(0, Number(fields.volume.value) || 0);
+    const minutes = Math.max(0, Number(fields.minutes.value) || 0);
+    const hourly = Math.max(0, Number(fields.hourly.value) || 0);
+    const days = Math.max(1, Number(fields.days.value) || 1);
+    const hours = volume * minutes * days / 60;
+    const cost = hours * hourly;
+    hoursOutput.textContent = number.format(hours) + " h";
+    costOutput.textContent = currency.format(cost);
+    summaryOutput.textContent = hours > 0
+      ? "Ese es el valor estimado del tiempo invertido. Una automatización puede liberar parte de esa capacidad, según el proceso y su viabilidad."
+      : "Ingresá tus datos para estimar el tiempo y costo operativo.";
+  };
+  Object.values(fields).forEach((field) => field.addEventListener("input", updateCalculator));
+  updateCalculator();
+}
