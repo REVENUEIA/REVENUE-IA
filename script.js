@@ -1,64 +1,37 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const primaryNav = document.querySelector("#primary-nav");
-
-menuToggle?.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  menuToggle.setAttribute("aria-label", isExpanded ? "Abrir menú" : "Cerrar menú");
-  primaryNav?.classList.toggle("is-open", !isExpanded);
-});
-
-primaryNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Abrir menú");
-    primaryNav.classList.remove("is-open");
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || !primaryNav?.classList.contains("is-open")) return;
-  menuToggle?.setAttribute("aria-expanded", "false");
-  menuToggle?.setAttribute("aria-label", "Abrir menú");
-  primaryNav.classList.remove("is-open");
-  menuToggle?.focus();
-});
-
-const year = document.querySelector("#current-year");
-if (year) year.textContent = String(new Date().getFullYear());
-
-const form = document.querySelector("#diagnostic-form");
-const formStatus = document.querySelector("#form-status");
-
-form?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!form.reportValidity() || !formStatus) return;
-
-  const contactEmail = document.querySelector('meta[name="contact-email"]')?.content.trim();
-  if (!contactEmail) {
-    formStatus.textContent =
-      "El formulario todavía no está conectado: agrega tu correo en la etiqueta contact-email del index.html.";
-    return;
-  }
-
-  const data = new FormData(form);
-  const subject = `Consulta de diagnóstico — ${data.get("name")}`;
-  const body = [
-    `Nombre: ${data.get("name")}`,
-    `Correo: ${data.get("email")}`,
-    `Web o redes: ${data.get("website") || "No informado"}`,
-    `Necesidad: ${data.get("service")}`,
-    `Página de origen: ${window.location.href}`,
-    ...["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"]
-      .map((key) => [key, new URLSearchParams(window.location.search).get(key)])
-      .filter(([, value]) => value)
-      .map(([key, value]) => `${key}: ${value}`),
-    "",
-    "Contexto y objetivo:",
-    data.get("message"),
-  ].join("\n");
-
-  window.location.href = `mailto:${encodeURIComponent(contactEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  formStatus.textContent =
-    "La consulta está preparada. Revisa tu aplicación de correo y envía el mensaje para completar el contacto.";
-});
+(() => {
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const year=$("#current-year"); if(year) year.textContent=new Date().getFullYear();
+const menu=$(".menu-toggle"),nav=$("#nav");
+if(menu&&nav){menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open)});$$("a",nav).forEach(a=>a.addEventListener("click",()=>{menu.setAttribute("aria-expanded","false");nav.classList.remove("open")}));}
+const reveal=$$(".reveal");
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});reveal.forEach(el=>io.observe(el));}else reveal.forEach(el=>el.classList.add("visible"));
+const scenarios={
+ sales:{title:"Asistente de ventas",label:"VENTAS POR WHATSAPP",initial:[["agent","¡Hola! Gracias por escribirnos. ¿Qué producto o servicio estás buscando?"],["client","Quiero conocer las opciones y saber cuánto cuesta."],["agent","¡Claro! Te puedo orientar. Para recomendarte la opción adecuada, ¿me contás qué necesitás y para cuándo?"]],quick:["Consultar precios","Pedir recomendación","Hablar con una persona"],answers:["Puedo mostrarte las alternativas disponibles y recopilar los datos necesarios para preparar una propuesta. ¿Qué solución estás buscando?","Para recomendarte bien, primero necesito conocer tu objetivo, el volumen aproximado y cuándo querés implementarlo.","Por supuesto. Puedo registrar tu consulta y derivarla al equipo para que continúe la conversación."]},
+ booking:{title:"Asistente de reservas",label:"TURNOS Y RESERVAS",initial:[["agent","¡Hola! Puedo ayudarte a consultar un turno. ¿Qué servicio necesitás?"],["client","Quiero reservar para esta semana."],["agent","Perfecto. ¿Tenés preferencia por algún día u horario? Puedo recopilar esos datos para revisar disponibilidad en la agenda conectada."]],quick:["Consultar horarios","Cambiar una reserva","Hablar con recepción"],answers:["Para consultar disponibilidad necesitaría el servicio, el día y el horario que preferís. En una implementación real se verifica contra la agenda.","Puedo ayudarte a organizar el cambio. ¿Me indicás el nombre de la reserva y qué horario buscás?","De acuerdo. Registro tu solicitud para que recepción pueda continuar."]},
+ cart:{title:"Agente de recuperación",label:"CARRITO ABANDONADO",initial:[["agent","Hola, vimos que estabas mirando algunos productos. ¿Te quedó alguna duda antes de terminar tu compra?"],["client","No sé si el envío llega a mi zona."],["agent","Puedo ayudarte a verificarlo. ¿Me indicás tu localidad o código postal?"]],quick:["Consultar envío","Tengo una duda del producto","Retomar compra"],answers:["Con tu código postal se puede consultar la cobertura y el plazo estimado en el sistema de envíos conectado.","Contame qué necesitás saber y te ayudo a encontrar la información del producto.","Puedo compartirte el enlace para retomar tu compra. En una integración real también se puede recuperar el carrito y aplicar reglas autorizadas."]},
+ orders:{title:"Asistente de pedidos",label:"PEDIDOS Y SEGUIMIENTO",initial:[["agent","¡Hola! Puedo ayudarte con tu pedido. ¿Tenés el número de orden?"],["client","Quiero saber si ya fue despachado."],["agent","Claro. Con el número de pedido puedo consultar el estado en el sistema conectado y explicarte el próximo paso."]],quick:["Consultar estado","Problema con mi pedido","Hablar con soporte"],answers:["Compartime el número de orden y, en una implementación real, consultamos su estado en el sistema de gestión.","Contame qué ocurrió y te indico cómo registrar el caso para que soporte lo revise.","Puedo derivar tu consulta al equipo de soporte con el contexto de esta conversación."]},
+ leads:{title:"Agente de calificación",label:"CAPTACIÓN DE LEADS",initial:[["agent","¡Hola! Gracias por tu interés. Para orientarte mejor, ¿qué tipo de solución estás buscando?"],["client","Necesito un presupuesto para mi empresa."],["agent","Perfecto. ¿Me contás a qué se dedica tu empresa y cuál es el principal objetivo del proyecto?"]],quick:["Quiero una web","Necesito automatización","Quiero una reunión"],answers:["Podemos evaluar el alcance de una web según tus servicios, público, objetivos y funcionalidades necesarias.","Para analizar una automatización necesito conocer el proceso actual, las herramientas que utilizan y qué tarea quieren resolver.","Puedo recopilar tus datos y preparar el contexto para una reunión con el equipo."]},
+ admin:{title:"Asistente operativo",label:"ADMINISTRACIÓN",initial:[["agent","Hola. Puedo ayudarte a organizar tareas y consultas internas. ¿Qué proceso querés resolver?"],["client","Necesito ordenar la información de clientes."],["agent","Podemos centralizar datos, definir responsables y automatizar avisos. ¿Dónde registran actualmente esa información?"]],quick:["Organizar documentos","Automatizar reportes","Conectar sistemas"],answers:["Se puede diseñar un flujo para clasificar documentos, asignarlos y facilitar su búsqueda según permisos.","Podemos definir qué datos necesita el reporte, de dónde salen y con qué frecuencia debe generarse.","Primero identificamos las herramientas actuales y las integraciones disponibles para conectarlas de forma segura."]}
+};
+let current="sales";const feed=$("#chat-feed"),input=$("#demo-input"),form=$("#demo-form");
+function bubble(kind,text){const el=document.createElement("div");el.className="chat-msg "+(kind==="client"?"client":"agent");const label=document.createElement("span");label.className="msg-label";label.textContent=kind==="client"?"CLIENTE":"ASISTENTE";el.append(label,document.createTextNode(text));feed.append(el);feed.scrollTop=feed.scrollHeight;}
+function loadScenario(key){current=key;const s=scenarios[key];$("#demo-title").textContent=s.title;$("#scenario-label").textContent=s.label;feed.replaceChildren();s.initial.forEach(m=>bubble(m[0],m[1]));$("#quick-replies").replaceChildren();s.quick.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.addEventListener("click",()=>sendDemo(q,i));$("#quick-replies").append(b)});$$(".scenario").forEach(b=>b.classList.toggle("active",b.dataset.scenario===key));}
+function sendDemo(text,index){if(!text.trim())return;bubble("client",text.trim());input.value="";$("#quick-replies").replaceChildren();const response=scenarios[current].answers[index??(text.toLowerCase().includes("precio")?0:text.toLowerCase().includes("persona")?2:1)];window.setTimeout(()=>{bubble("agent",response);scenarios[current].quick.forEach((q,i)=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.addEventListener("click",()=>sendDemo(q,i));$("#quick-replies").append(b)})},420);}
+$$(".scenario").forEach(b=>b.addEventListener("click",()=>loadScenario(b.dataset.scenario)));
+$("#demo-reset")?.addEventListener("click",()=>loadScenario(current));
+form?.addEventListener("submit",e=>{e.preventDefault();sendDemo(input.value)});
+$("#quick-replies")?.addEventListener("click",e=>{const b=e.target.closest("button[data-message]");if(b)sendDemo(b.dataset.message)});
+const tabs=$$("[data-calc-tab]"),timePanel=$("#calc-time"),salesPanel=$("#calc-sales");
+tabs.forEach(tab=>tab.addEventListener("click",()=>{const isTime=tab.dataset.calcTab==="time";tabs.forEach(t=>{const active=t===tab;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active))});timePanel.hidden=!isTime;salesPanel.hidden=isTime;}));
+const money=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}),num=new Intl.NumberFormat("es-AR",{maximumFractionDigits:1});
+const val=id=>Math.max(0,Number($(id)?.value)||0);
+function updateTime(){const volume=val("#calc-volume"),minutes=val("#calc-minutes"),days=Math.max(1,val("#calc-days")),hourly=val("#calc-hourly"),hours=volume*minutes*days/60;$("#calc-cost").textContent=money.format(hours*hourly);$("#calc-hours").textContent=num.format(hours)+" h";$("#calc-daily").textContent=num.format(hours/days)+" h por día";}
+["#calc-volume","#calc-minutes","#calc-days","#calc-hourly"].forEach(id=>$(id)?.addEventListener("input",updateTime));
+function updateSales(){const leads=val("#sales-leads"),rate=Math.min(100,val("#sales-rate")),ticket=val("#sales-ticket"),uplift=Math.min(100,val("#sales-uplift")),extra=leads*uplift/100;$("#sales-extra").textContent=num.format(extra);$("#sales-output").textContent=money.format(extra*ticket);}
+["#sales-leads","#sales-rate","#sales-ticket","#sales-uplift"].forEach(id=>$(id)?.addEventListener("input",updateSales));
+updateTime();updateSales();
+const leadForm=$("#diagnostic-form"),status=$("#form-status");
+leadForm?.addEventListener("submit",e=>{e.preventDefault();if(!leadForm.reportValidity())return;const data=new FormData(leadForm);const name=String(data.get("name")||"").trim(),email=String(data.get("email")||"").trim(),website=String(data.get("website")||"").trim(),service=String(data.get("service")||""),message=String(data.get("message")||"").trim();const subject=encodeURIComponent("Solicitud de diagnóstico — "+name);const body=encodeURIComponent("Nombre: "+name+"\nEmail: "+email+"\nEmpresa / web: "+website+"\nInterés: "+service+"\n\nContexto:\n"+message+"\n\nOrigen: sitio web REVENUE IA");status.textContent="Se abrirá tu correo para que revises y envíes la solicitud.";window.location.href="mailto:solucionesrevenue@gmail.com?subject="+subject+"&body="+body;});
+loadScenario("sales");
+})();
