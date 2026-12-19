@@ -229,3 +229,27 @@ body:before{
 @media(max-width:900px){.global-layout{grid-template-columns:1fr}.global-intro{max-width:680px}.opportunity-grid{grid-template-rows:180px 180px}}
 @media(max-width:760px){.hero-stage{min-height:560px}.orb-scene.global-orb{height:310px;min-height:310px}.globe-wrap{width:min(285px,78%)}.globe-label{padding:7px 8px}.globe-label-latam{left:0;top:24%}.globe-label-europe{right:0;top:19%}.globe-label-usa{left:2%;bottom:5%}.globe-center-tag{right:1%;bottom:4%}.global-metrics{gap:14px}.global-metrics small{font-size:6px}.opportunity-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px}.opportunity-card:first-child{grid-row:span 2}.opportunity-overlay{left:13px;right:12px;bottom:13px}.opportunity-overlay p{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.globe-wrap,.globe-grid,.globe-routes path,.globe-points circle{animation:none!important}.opportunity-card img,.solution-visual>img{transition:none}}
+
+
+/* ORIGINAL REVENUE IA VISUAL ASSETS — replace stock imagery with authored vector scenes */
+.opportunity-card img{
+  opacity:.96;
+  filter:saturate(.96) contrast(1.04);
+  transform:scale(1.015);
+}
+.opportunity-card:after{
+  background:linear-gradient(180deg,rgba(4,12,24,.02) 0%,rgba(4,12,24,.16) 38%,rgba(4,12,24,.88) 100%);
+}
+.opportunity-card:hover img{transform:scale(1.065);opacity:1}
+.solution-visual>img{
+  opacity:.9;
+  filter:saturate(.95) brightness(.9) contrast(1.03);
+  transform:scale(1.01);
+}
+.solution-visual:after{
+  background:linear-gradient(180deg,rgba(6,15,29,.02),rgba(6,15,29,.28));
+}
+.solution-card:hover .solution-visual>img{transform:scale(1.055);opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .opportunity-card img,.solution-visual>img{transform:none!important}
+}
